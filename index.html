@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sea Map"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
+<title>Whangaroa sea map</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;font:16px/1.35 -apple-system,system-ui,sans-serif;color:#0b2536;background:#4693c6}
+body{display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
+header{background:#fff;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px}
+header b{display:block;font-size:23px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}header span{font-size:13px;color:#3b5566}
+#w{flex:1;position:relative;min-height:0}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#msg{position:absolute;left:12px;right:74px;top:10px;background:#fff;border-radius:10px;padding:9px 12px;font-size:14px;box-shadow:0 1px 5px #0004}#msg:empty{display:none}
+#side{position:absolute;right:10px;top:10px;display:grid;gap:8px}
+button{font:600 16px/1.1 -apple-system,system-ui,sans-serif;color:#0b2536;background:#fff;border:0;border-radius:10px;min-height:48px;padding:0 12px}
+#side button{width:52px;padding:0;font-size:22px;box-shadow:0 1px 5px #0004}#side button.on{background:#0b4f8a;color:#fff}
+button:focus-visible{outline:3px solid #d6127e}
+footer{background:#fff;padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);display:grid;gap:8px}
+#go{display:flex;align-items:center;gap:12px;background:none;text-align:left;padding:0 2px;width:100%}
+#arr{width:40px;height:40px;flex:none}#go b{font-size:20px;display:block}#go span{font-weight:400;font-size:14px;color:#3b5566}
+.r{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.r button{background:#e4eef4}.r .p{background:#0b4f8a;color:#fff}.r .rec{background:#c4122f;color:#fff}
+#sheet{position:fixed;inset:0;background:#0006;display:none;align-items:flex-end;z-index:5}#sheet.o{display:flex}
+#sheet>div{background:#fff;width:100%;max-height:82%;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px)}
+h2{margin:0 0 8px;font-size:21px}.m{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #d5e0e7}.m button{background:#e4eef4}.m small{color:#3b5566;font-size:13px;display:block}
+label{display:flex;gap:12px;align-items:center;min-height:46px;border-top:1px solid #d5e0e7}input[type=checkbox]{width:24px;height:24px}
+p{font-size:14px;color:#3b5566}.full{width:100%;margin-top:10px;background:#0b4f8a;color:#fff}
+</style></head><body>
+<header><div><b id="dep">–</b><span>Charted depth here</span></div><div><b id="spd">–</b><span>Knots</span></div><div><b id="acc">–</b><span>GPS accuracy</span></div></header>
+<div id="w"><canvas id="c"></canvas><div id="msg" role="status">Tap Start GPS to show your boat on the map.</div>
+<div id="side"><button id="fol" aria-label="Follow my position">◎</button><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="lay" aria-label="Map layers and notes">☰</button></div></div>
+<footer><button id="go"><svg id="arr" viewBox="-20 -20 40 40"><circle r="19" fill="#e4eef4"/><path id="ap" d="M0-14 9 11 0 6-9 11Z" fill="#c4122f"/></svg><div><b id="gn"></b><span id="gd"></span></div></button>
+<div class="r"><button id="gps" class="p">Start GPS</button><button id="mark">Drop mark</button><button id="rec">Record</button></div></footer>
+<div id="sheet"><div id="body"></div></div>
+<script src="data.js"></script><script src="app.js"></script></body></html>
