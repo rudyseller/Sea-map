@@ -25,12 +25,13 @@ footer{background:#fff;padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);
 #sheet{position:fixed;inset:0;background:#0006;display:none;align-items:flex-end;z-index:5}#sheet.o{display:flex}
 #sheet>div{background:#fff;width:100%;max-height:82%;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px)}
 h2{margin:0 0 8px;font-size:21px}.m{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #d5e0e7}.m button{background:#e4eef4}.m small{color:#3b5566;font-size:13px;display:block}
+h3{margin:18px 0 4px;font-size:17px}.big{font-size:17px;color:#0b2536;margin:0}.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ch button{background:#e4eef4}#fish svg{pointer-events:none;display:block;margin:auto}
 label{display:flex;gap:12px;align-items:center;min-height:46px;border-top:1px solid #d5e0e7}input[type=checkbox]{width:24px;height:24px}
 p{font-size:14px;color:#3b5566}.full{width:100%;margin-top:10px;background:#0b4f8a;color:#fff}
 </style></head><body>
 <header><div><b id="dep">–</b><span>Charted depth here</span></div><div><b id="spd">–</b><span>Knots</span></div><div><b id="acc">–</b><span>GPS accuracy</span></div></header>
 <div id="w"><canvas id="c"></canvas><div id="msg" role="status">Tap Start GPS to show your boat on the map.</div>
-<div id="side"><button id="fol" aria-label="Follow my position">◎</button><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="lay" aria-label="Map layers and notes">☰</button></div></div>
+<div id="side"><button id="fol" aria-label="Follow my position">◎</button><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="fish" aria-label="Fish finder"><svg viewBox="0 0 32 24" width="32" height="24"><path d="M2 12C7 3 17 3 23 11L30 5V19L23 13C17 21 7 21 2 12Z" fill="#0b7a4b"/><circle cx="8" cy="10.5" r="1.6" fill="#fff"/></svg></button><button id="lay" aria-label="Map layers and notes">☰</button></div></div>
 <footer><button id="go"><svg id="arr" viewBox="-20 -20 40 40"><circle r="19" fill="#e4eef4"/><path id="ap" d="M0-14 9 11 0 6-9 11Z" fill="#c4122f"/></svg><div><b id="gn"></b><span id="gd"></span></div></button>
 <div class="r"><button id="gps" class="p">Start GPS</button><button id="mark">Drop mark</button><button id="rec">Record</button></div></footer>
 <div id="sheet"><div id="body"></div></div>
